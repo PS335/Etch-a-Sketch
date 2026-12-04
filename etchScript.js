@@ -1,7 +1,9 @@
+const container = document.querySelector("#container");
 const heading = document.querySelector("#boardName");
 const theBoard = document.querySelector("#etchBoard");
-const colorPallet = ['#d00', '#f5d', '#eb3','#4ed','#cad','#432acd',
-     '#11e', '#71d','#5e2'];
+const resizeButton = document.querySelector("#resizeBtn");
+const colorPallet = ['#d00', '#f5d', '#eb3','#4ed','#cad','#832acd',
+     '#16e', '#b1d','#5e2'];
 
      function randomColor(){
         return colorPallet[Math.floor(Math.random() * colorPallet.length)];
@@ -29,3 +31,22 @@ theBoard.addEventListener("mouseover", (event) => {
 });
 createGrid(25);
 
+
+const popUp = document.querySelector(".popup");
+popUp.hidden = true;
+const inputSize= document.querySelector("#gridSize");
+const closeBtn = document.querySelector(".cancelBtn");
+const createBtn = document.querySelector(".createBtn");
+resizeButton.addEventListener("click",()=>{
+    popUp.hidden = false;
+    inputSize.value = "";
+    resizeButton.disabled = false;
+});
+createBtn.addEventListener("click", ()=>{
+let newGridSize = inputSize.value;
+if(newGridSize > 0 && newGridSize <= 100) createGrid(newGridSize);
+else alert("Enter number between 0 and 100");
+popUp.hidden = true;
+});
+
+closeBtn.addEventListener("click", () => popUp.hidden = true);
