@@ -44,9 +44,11 @@ resizeButton.addEventListener("click",()=>{
 });
 createBtn.addEventListener("click", ()=>{
 let newGridSize = inputSize.value;
-if(newGridSize > 0 && newGridSize <= 100) createGrid(newGridSize);
+if(newGridSize >= 1 && newGridSize <= 100) {
+    createGrid(newGridSize)
+     popUp.hidden = true;
+    }
 else alert("Enter number between 0 and 100");
-popUp.hidden = true;
 });
 
 closeBtn.addEventListener("click", () => popUp.hidden = true);
